@@ -1,0 +1,19 @@
+{
+  "name": "Calmo Tools — Svenska offline-verktyg",
+  "short_name": "Calmo Tools",
+  "description": "Fem skandinaviska verktygsappar som fungerar direkt i webbläsaren och offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#161b22",
+  "lang": "sv-SE",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

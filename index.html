@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#161b22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Calmo Tools — Fem lugna, svenska verktygsappar som öppnas med ett tryck i mobilen och fungerar helt offline.">
+<title>Calmo Tools — Svenska verktygsappar utan krångel</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #ffffff;
+    --surface-soft: #efeae2;
+    --ink: #161b22;
+    --ink-muted: #55606e;
+    --border: rgba(22, 27, 34, 0.10);
+    --border-strong: rgba(22, 27, 34, 0.18);
+    --accent: #161b22;
+    --accent-hover: #28313d;
+    --sage: #1f6b5c;
+    --sage-soft: rgba(31, 107, 92, 0.10);
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(22, 27, 34, 0.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 243, 238, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 62px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: block;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--sage);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+  .hero {
+    padding: 36px 0 24px;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin: 0 0 10px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.85rem, 5vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+  }
+  .lead {
+    margin: 0 0 20px;
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+    max-width: 58ch;
+  }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .trust-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px 0 32px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  }
+  @media (min-width: 1020px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .badge-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .sw-plu { background: linear-gradient(135deg, #271d56, #6d28d9); }
+  .sw-cup { background: linear-gradient(135deg, #0e1e13, #2f6f3e); }
+  .sw-mid { background: linear-gradient(135deg, #4e0f21, #9c4a35); }
+  .sw-fly { background: linear-gradient(135deg, #16324f, #2a6f97); }
+  .sw-lop { background: linear-gradient(135deg, #3b2f2f, #b45309); }
+  .card h2 {
+    margin: 0;
+    font-size: 1.18rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .ver {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .price {
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .desc {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    flex: 1;
+  }
+  .features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .features li {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 13px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 150ms ease, transform 120ms ease;
+    width: 100%;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    min-height: 44px;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+  .btn-secondary:hover { background: var(--bg); color: var(--ink); }
+  .guide {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+  }
+  .guide h2 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .guide-sub {
+    margin: 0 0 18px;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 700px) {
+    .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .guide-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .guide-box h3 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+  }
+  .guide-box ol {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+  .guide-box li { margin-bottom: 5px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 0 36px;
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+  }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="./">
+      <img src="./icon.svg" alt="Calmo Tools ikon">
+      <span>Calmo Tools</span>
+    </a>
+    <span class="pill" id="offline-pill"><span class="pill-dot"></span>Klar offline</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Calmo Tools • 7.0</p>
+    <h1>Lugna svenska verktyg — direkt i mobilen</h1>
+    <p class="lead">Öppna vilken app som helst med ett tryck i Safari eller Chrome. Allt du fyller i sparas privat på din egen enhet, helt utan konto eller abonnemang.</p>
+    <div class="trust-row">
+      <span class="trust-chip">1-klicks webbapp (iPhone &amp; Android)</span>
+      <span class="trust-chip">Fungerar offline</span>
+      <span class="trust-chip">100 % privat lagring på din enhet</span>
+      <span class="trust-chip">Engångsköp — 0 kr/mån</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Produkter">
+    <article class="card">
+      <div class="card-top">
+        <div class="badge-app">
+          <div class="swatch sw-plu" aria-hidden="true">P</div>
+          <div>
+            <h2>Pluggveckan</h2>
+            <span class="ver">Version 7.0 • Mobil &amp; dator</span>
+          </div>
+        </div>
+        <span class="price">59 kr</span>
+      </div>
+      <p class="desc">Levande studieplan med provnedräkning, 3D-flashcards, fokus-timer, dagsläge och A4-utskrift.</p>
+      <ul class="features">
+        <li>Provnedräkning</li>
+        <li>3D-flashcards</li>
+        <li>Fokus-timer</li>
+        <li>A4-utskrift</li>
+      </ul>
+      <div class="actions">
+        <a class="btn-primary" href="./pluggveckan/">Öppna appen</a>
+        <a class="btn-secondary" href="./downloads/Pluggveckan-7.0.html" download="Pluggveckan-7.0.html">Ladda ner för dator (.html)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="badge-app">
+          <div class="swatch sw-cup" aria-hidden="true">C</div>
+          <div>
+            <h2>Cupmakaren</h2>
+            <span class="ver">Version 7.0 • Mobil &amp; dator</span>
+          </div>
+        </div>
+        <span class="price">119 kr</span>
+      </div>
+      <p class="desc">Komplett cupmotor med automatiskt spelschema, tabell, slutspelsträd, domarläge, publiktavla och CSV-export.</p>
+      <ul class="features">
+        <li>Spelschema</li>
+        <li>Auto-tabell</li>
+        <li>Publiktavla</li>
+        <li>CSV &amp; A4</li>
+      </ul>
+      <div class="actions">
+        <a class="btn-primary" href="./cupmakaren/">Öppna appen</a>
+        <a class="btn-secondary" href="./downloads/Cupmakaren-7.0.html" download="Cupmakaren-7.0.html">Ladda ner för dator (.html)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="badge-app">
+          <div class="swatch sw-mid" aria-hidden="true">M</div>
+          <div>
+            <h2>Middagstakt</h2>
+            <span class="ver">Version 7.0 • Mobil &amp; dator</span>
+          </div>
+        </div>
+        <span class="price">69 kr</span>
+      </div>
+      <p class="desc">Tidsplan för middag och fest med gästlista, allergikoll, portionsskalad inköpslista och mobilt kvällsläge.</p>
+      <ul class="features">
+        <li>Körschema</li>
+        <li>Allergikoll</li>
+        <li>Inköpslista</li>
+        <li>Kvällsläge</li>
+      </ul>
+      <div class="actions">
+        <a class="btn-primary" href="./middagstakt/">Öppna appen</a>
+        <a class="btn-secondary" href="./downloads/Middagstakt-7.0.html" download="Middagstakt-7.0.html">Ladda ner för dator (.html)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="badge-app">
+          <div class="swatch sw-fly" aria-hidden="true">F</div>
+          <div>
+            <h2>Flyttlotsen</h2>
+            <span class="ver">Version 7.0 • Mobil &amp; dator</span>
+          </div>
+        </div>
+        <span class="price">99 kr</span>
+      </div>
+      <p class="desc">Interaktiv rumskarta, flyttlådor med A4-etiketter, snabbsök, RUT-kalkylator och checklista för flyttstäd.</p>
+      <ul class="features">
+        <li>Rumskarta</li>
+        <li>Lådetiketter</li>
+        <li>RUT-kalkyl</li>
+        <li>Flyttstäd</li>
+      </ul>
+      <div class="actions">
+        <a class="btn-primary" href="./flyttlotsen/">Öppna appen</a>
+        <a class="btn-secondary" href="./downloads/Flyttlotsen-7.0.html" download="Flyttlotsen-7.0.html">Ladda ner för dator (.html)</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="badge-app">
+          <div class="swatch sw-lop" aria-hidden="true">L</div>
+          <div>
+            <h2>Loppisbordet</h2>
+            <span class="ver">Version 7.0 • Mobil först</span>
+          </div>
+        </div>
+        <span class="price">79 kr</span>
+      </div>
+      <p class="desc">Tumstyrd snabbkassa för privat loppis med offline Swish-QR, växelräknare, Solljusläge och prislappar på A4.</p>
+      <ul class="features">
+        <li>Offline Swish-QR</li>
+        <li>Solljusläge</li>
+        <li>Prislappar A4</li>
+        <li>CSV-export</li>
+      </ul>
+      <div class="actions">
+        <a class="btn-primary" href="./loppisbordet/">Öppna appen</a>
+        <a class="btn-secondary" href="./downloads/Loppisbordet-7.0.html" download="Loppisbordet-7.0.html">Ladda ner för dator (.html)</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Lägg till på hemskärmen (som en vanlig app)</h2>
+    <p class="guide-sub">Öppna först den app du vill spara, och följ sedan stegen nedan. Efter första besöket fungerar den även utan täckning.</p>
+    <div class="guide-grid">
+      <div class="guide-box">
+        <h3>iPhone (Safari)</h3>
+        <ol>
+          <li>Öppna din valda app via knappen <strong>Öppna appen</strong> ovan.</li>
+          <li>Tryck på <strong>Dela-knappen</strong> (rutan med pil uppåt) längst ner i Safari.</li>
+          <li>Scrolla ner och välj <strong>Lägg till på hemskärmen</strong> → <strong>Lägg till</strong>.</li>
+        </ol>
+      </div>
+      <div class="guide-box">
+        <h3>Android (Chrome)</h3>
+        <ol>
+          <li>Öppna din valda app via knappen <strong>Öppna appen</strong> ovan.</li>
+          <li>Tryck på menyn <strong>⋮</strong> uppe till höger i Chrome.</li>
+          <li>Välj <strong>Lägg till på startskärmen</strong> (eller <strong>Installera app</strong>).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Calmo Tools • Alla appar sparar data lokalt i din webbläsare.</span>
+    <span>Ingen spårning • Ingen inloggning krävs</span>
+  </div>
+</footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').then(function () {
+      var pill = document.getElementById('offline-pill');
+      if (pill) pill.innerHTML = '<span class="pill-dot"></span>Redo offline';
+    }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
